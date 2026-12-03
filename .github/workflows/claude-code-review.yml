@@ -61,7 +61,13 @@ jobs:
           # Allowlist: the reviewer must read the diff (git/grep/wc/cat) and
           # post its findings through `gh pr review` / `gh pr comment`. With no
           # allowlist those calls are denied, the review posts nothing, and the
-          # assertion step below turns the run red. `gh api` stays out on
+          # assertion step below turns the run red. The code-review command
+          # posts each finding as an inline comment through
+          # mcp__github_inline_comment__create_inline_comment, and in prompt
+          # runs the action installs that MCP server only when --allowedTools
+          # names it (src/mcp/install-mcp-server.ts). Without the entry, findings
+          # have no inline path. The server is bound to this one PR, so the
+          # entry adds no API surface beyond commenting on it. `gh api` stays out on
           # purpose: a prefix allowlist cannot pin an api call to one endpoint,
           # so allowing it would hand this job the whole write surface of its
           # token. Trust boundary: docs/SECURITY-MODEL.md (review row).
@@ -70,7 +76,7 @@ jobs:
           # mode, where a safety review can approve calls no allow rule covers.
           # allowed_bots above also restores the old default, but only as a
           # side effect; this pin keeps the bound if that input ever changes.
-          claude_args: '--model opus --permission-mode default --allowedTools "Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh pr review:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(grep:*),Bash(wc:*),Bash(cat:*),Bash(head:*),Bash(tail:*)"'
+          claude_args: '--model opus --permission-mode default --allowedTools "Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh pr review:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(grep:*),Bash(wc:*),Bash(cat:*),Bash(head:*),Bash(tail:*),mcp__github_inline_comment__create_inline_comment"'
           # Headless runs must not background subagents: the run can end with
           # their results still pending, so the agent posts nothing and only
           # narrates that it is waiting. Foreground subagents block until done.
