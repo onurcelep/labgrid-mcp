@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-08
 
 ### Added
 
@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with labgrid's "multiple resources matching" error. Without a name on such
   a place, the tools now error with the list of available names. A named
   forward reports its `resource_name` in `forward_list`.
+
+### Fixed
+
+- Flash jobs no longer fail with a `TypeError` on their first output chunk
+  on labgrid's `main` branch, which passes a third `loglevel` argument to
+  process output callbacks. The labgrid releases published so far (26.0,
+  26.0.1) are not affected.
 
 ## [0.1.5] - 2026-10-12
 
