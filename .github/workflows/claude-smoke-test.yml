@@ -17,6 +17,6 @@ jobs:
       contents: read
       id-token: write
       issues: write
-    uses: onurcelep/ai-factory/.github/workflows/reusable-claude-smoke-test.yml@main
+    uses: onurcelep/plasmid/.github/workflows/reusable-claude-smoke-test.yml@main
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

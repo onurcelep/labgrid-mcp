@@ -1,9 +1,9 @@
 # CLAUDE.md — labgrid-mcp
 
 <!-- factory:standard:begin (managed by /factory-update — do not hand-edit) -->
-<!-- factory:version 0.7.1 -->
+<!-- factory:version 0.8.0 -->
 Read by Claude Code locally and by the @claude GitHub Action, so both
-inherit the same rules. Standard setup is stamped by ai-factory
+inherit the same rules. Standard setup is stamped by plasmid
 (`/factory-update` refreshes this block only; everything under `## Project`
 belongs to this repo).
 
