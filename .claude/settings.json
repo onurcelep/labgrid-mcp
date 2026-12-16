@@ -1,11 +1,27 @@
 {
   "extraKnownMarketplaces": {
     "onur": {
-      "source": { "source": "github", "repo": "onurcelep/ai-factory" }
+      "source": {
+        "source": "github",
+        "repo": "onurcelep/ai-factory"
+      }
     }
   },
   "enabledPlugins": {
     "factory@onur": true,
     "superpowers@claude-plugins-official": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": factory:cloud-plugins; [ \"$CLAUDE_CODE_REMOTE\" = \"true\" ] || exit 0; { claude plugin marketplace add onurcelep/ai-factory; claude plugin marketplace update onur; claude plugin uninstall factory@onur; claude plugin install factory@onur; } >/tmp/factory-cloud-plugins.log 2>&1; exit 0",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
   }
 }
